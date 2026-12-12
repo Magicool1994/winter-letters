@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b19"><title>冬夜星笺 · MAGICOOL</title>
+<script type="application/json" id="gift">{"to":"小满","from":"阿远","note":"愿下一场雪，我们一起看。","color":"gold","photos":[],"lines":["你说南方不下雪。\n我就把那天的雪，存到了今天。","隔着两千公里的风，\n想让你也听听这条河。","太阳快落山了。\n雪地上，还差一行你的脚印。"],"track":"__TRACK__"}</script>
+<!-- Landscape photographs by NPS / Neal Herbert, Yellowstone National Park.
+https://commons.wikimedia.org/wiki/File:Winter,_Hayden_Valley_(24275454214).jpg
+https://commons.wikimedia.org/wiki/File:Winter_at_Firehole_Falls_(24232310646).jpg -->
+<style>__STYLE__</style></head>
+<body class="drawing">
+__PLAYER__
+<div id="stage" aria-label="拖动旋转圣诞树，轻点夜空放烟花"></div>
+<header><div class="brand">✦ 冬夜星笺</div><nav>
+<button id="music" aria-label="播放音乐" title="播放音乐" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><g class="note"><path d="M8 17V5l12-2v12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><ellipse cx="5.6" cy="17.4" rx="3.3" ry="2.6"/><ellipse cx="17.6" cy="15.4" rx="3.3" ry="2.6"/></g><path class="pause" d="M6.8 4h2.8v16H6.8zM14.4 4h2.8v16h-2.8z"/></svg></button>
+<button id="edit">制作同款</button>
+<button id="more" aria-label="更多选项" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg></button>
+<div id="menu" hidden>
+<button id="intro">重看开场</button><button id="replay">自动展映</button><button id="record">竖屏录屏模式</button><button id="hands" hidden>开启手势</button>
+<button id="help">如何使用</button>
+</div></nav></header>
+<div class="inscription"><p id="recipient"></p><h1 aria-label="Merry Christmas"><canvas id="greeting" aria-hidden="true">Merry Christmas</canvas></h1><div class="date">December 25</div></div>
+<footer><button id="open" class="primary">✧　拆开你的礼物</button><button id="pack" hidden>收起相册</button><span id="guide">拖动环绕 · 点夜空放烟花</span></footer>
+<button hidden id="listenIntro">♫　轻点开启音乐</button><div id="hint" role="status"></div><video id="handview" autoplay muted playsinline hidden></video>
+<div id="shade" hidden></div>
+<section id="cardview" role="dialog" aria-modal="true" aria-label="照片和祝福" hidden>
+<img id="picture" alt="礼物中的照片"><div id="cardmeta"><span id="cardtitle"></span><span id="count"></span></div>
+<p id="wish"></p><p id="sign"></p>
+<div id="card-actions"><button id="prev">← 上一张</button><button id="back">收起照片</button><button id="next">下一张 →</button></div></section>
+<section id="finale" hidden>
+<canvas id="spark" aria-hidden="true"></canvas><div id="closing"><span id="endName"></span><p id="blessing"></p><div class="line">✦</div><p id="signature"></p></div>
+<div id="again"><button id="restart">再看一次</button><button id="make">制作同款</button><small>MAGICOOL</small></div>
+</section>
+<dialog id="editor"><form>
+<div class="heading"><h2>制作你的星笺</h2><button type="button" id="cancel" aria-label="取消编辑">×</button></div>
+<div class="line">✦</div>
+<div class="scroll">
+<label>收件人<input name="to" maxlength="16" required placeholder="怎么称呼对方？"></label>
+<label>落款<input name="from" maxlength="18" required placeholder="你的名字"></label>
+<div id="themes" role="radiogroup" aria-label="星笺主题">
+<label><input type="radio" name="color" value="gold">鎏金</label><label><input type="radio" name="color" value="rose">初雪</label>
+<label><input type="radio" name="color" value="ice">冰川</label><label><input type="radio" name="color" value="classic">童话</label></div>
+<div class="group"><strong>照片与留言 <span id="total"></span></strong><button type="button" id="resetpics">恢复示例</button><button type="button" id="add">＋ 添加照片</button></div>
+<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div id="thumbs"></div>
+<label>最后的祝福<textarea rows="2" name="note" maxlength="72" required></textarea></label>
+<label>音乐<select name="track">__CHOICE__<option value="bell">冬夜序曲</option><option value="none">静音</option><option value="custom">本地音乐</option></select><button type="button" id="listen" aria-label="试听音乐">▷</button></label>
+<input id="song" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav" hidden>
+<div class="group" id="soundrow" hidden><span id="songname"></span><button type="button" id="pick">选择音频</button></div>
+<p class="fine">仅在本机处理。照片与自选音乐会写入礼物文件，接收者可以提取，请只使用允许分享的素材。</p>
+</div>
+<div class="actions"><div class="quality"><select id="aspect" aria-label="视频画幅"><option value="portrait">竖屏 9∶16</option><option value="landscape">横屏 16∶9</option></select><select id="quality" aria-label="视频分辨率"><option value="720">高清 720p</option><option value="1080">全高清 1080p</option></select></div><p id="status" role="status"></p><div><button value="preview" type="submit">预览</button><button value="export" type="submit">保存网页</button><button value="movie" type="submit">导出视频</button></div></div>
+</form></dialog>
+<dialog id="exporting"><h2>导出星笺</h2><p id="videoStatus" role="status"></p><progress value="0" max="1" id="progress"></progress><p class="fine">视频在本机生成，请保持页面打开。默认导出 MP4，部分设备会生成 WebM。</p><div><a hidden id="saveVideo"></a><button hidden id="shareVideo">分享</button><button id="stopVideo">取消导出</button></div></dialog>
+<dialog id="tips"><h2>冬夜星笺</h2><p>拖动树身旋转，轻点夜空放烟花。点礼盒展开相册，轻点照片读信，左右滑动翻页。读到最后，点「看祝福」收下星光。</p>
+<p>选「制作同款」写信。首次添加照片会替换示例，可再追加至 6 张。预览后可继续编辑、保存网页或导出视频，刷新页面会清空未下载的修改。</p>
+<p>下载后将 HTML 文件发给朋友，用浏览器打开。聊天软件预览可能无法播放，可先存到设备，也可以在制作器底部选竖屏 9∶16 或横屏 16∶9，再点「导出视频」。</p>
+<p>录屏模式会自动播放 9∶16 画面，请自行开启系统录屏。轻点画面或按 Esc 退出。</p>
+<p id="handtip">手势需允许摄像头，仅在本机识别。食指瞄准、捏合打开、张掌收起、比 V 翻页。</p>
+<button id="ok">知道了</button></dialog>
+__HANDS__<script id="scene-code">__CODE__</script></body></html>

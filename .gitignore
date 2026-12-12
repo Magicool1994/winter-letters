@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.wav
+*.mp3
+*.mp4
+冬夜星笺-给*.html
+.env
+.env.*
+*.m4a
+*.ogg
+*.mov
+*.webm
