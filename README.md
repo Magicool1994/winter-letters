@@ -2,7 +2,7 @@
 
 把这一年的回忆，挂在一棵会发光的圣诞树上。写下收件人的名字，选几张照片，配一首歌，做成能互动的圣诞贺卡，或导出横屏、竖屏视频。
 
-**[下载单文件贺卡制作器](download/Winter-Letters.html?raw=true)**　·　[导出视频](#导出横屏或竖屏视频)　·　[本地构建](#本地构建)
+**[下载单文件贺卡制作器](https://github.com/Ding1942/winter-letters/releases/latest/download/Winter-Letters.html)**　·　[导出视频](#导出横屏或竖屏视频)　·　[本地构建](#本地构建)
 
 下载后用浏览器打开 `Winter-Letters.html`，无需安装。若点开链接只看到代码，可在 [文件页](download/Winter-Letters.html) 点右上角的 **Download raw file**。也可从仓库首页选择 **Code → Download ZIP**，解压后打开 `download` 文件夹中的 HTML。
 
