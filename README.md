@@ -2,7 +2,7 @@
 
 把这一年的回忆，挂在一棵会发光的圣诞树上。写下收件人的名字，选几张照片，配一首歌，做成能互动的圣诞贺卡，或导出横屏、竖屏视频。
 
-**[下载单文件贺卡制作器](https://github.com/Ding1942/winter-letters/releases/latest/download/Winter-Letters.html)**　·　[导出视频](#导出横屏或竖屏视频)　·　[本地构建](#本地构建)
+**[下载单文件贺卡制作器](https://github.com/Magicool1994/winter-letters/releases/latest/download/Winter-Letters.html)**　·　[导出视频](#导出横屏或竖屏视频)　·　[本地构建](#本地构建)
 
 下载后用浏览器打开 `Winter-Letters.html`，无需安装。若点开链接只看到代码，可在 [文件页](download/Winter-Letters.html) 点右上角的 **Download raw file**。也可从仓库首页选择 **Code → Download ZIP**，解压后打开 `download` 文件夹中的 HTML。
 
@@ -45,7 +45,6 @@
 - 拖动树身旋转，点夜空放烟花。点礼盒或主按钮展开相册，点照片读信，用左右滑动、方向键或按钮翻页，最后点「看祝福」。
 - 收礼版将「制作同款」放在结尾，打开全新的示例。编辑时不会自动继承收到的个人素材。
 - 右上角「•••」可选自动展映或竖屏录屏模式。竖屏画面固定 9∶16，隐藏操作按钮，约 7.2 秒点亮树顶，10.2 秒开盒，12.6 秒起逐张展示，每张约 3.6 秒。请先打开系统录屏，轻触画面或按 Esc 退出。宽高比不同时可裁去外部黑边。无需录屏也可以从制作器直接导出视频。
-- 手势版从「•••」开启摄像头。食指瞄准、捏合打开、张掌收起、V 下一张、三指上一张。再点「关闭手势」释放摄像头。需要浏览器支持相关 API，优先使用桌面 Chrome 和 HTTPS 或 localhost。
 - 聊天软件、手机文件预览器可能禁用 HTML 脚本或下载。可尝试系统浏览器，或发送录屏。
 
 ## 隐私
@@ -65,17 +64,13 @@ npm run build
 
 | 产物 | 用途 |
 | --- | --- |
-| dist/index.html | 轻量单文件，可离线使用，离线时隐藏摄像头入口 |
-| dist/hands.js | 与首页同目录部署，点击开启手势才加载 |
-| dist/冬夜星笺-手势离线版.html | 包含模型的独立页面，导出时也保留手势能力 |
+| dist/index.html | 轻量单文件，可离线使用 |
 
 要更新仓库的单文件下载版，运行 `npm run build:public`，该命令会跳过本地的开场录音。
 
-在线版导出的个人礼物默认使用轻量格式。需要离线手势时，请直接用手势离线版制作。
-
 ## 静态部署
 
-把 dist/index.html 和 dist/hands.js 放到同一 HTTPS 静态站点目录。也可以在独立 GitHub 仓库的 Settings → Pages 选择 GitHub Actions，再手动运行 Deploy Winter Letters。工作流只部署公共制作器和手势脚本。推送源码不会自动发布。
+把 dist/index.html 放到同一 HTTPS 静态站点目录。也可以在独立 GitHub 仓库的 Settings → Pages 选择 GitHub Actions，再手动运行 Deploy Winter Letters。工作流只部署公共制作器。推送源码不会自动发布。
 
 ## 二次开发
 
@@ -87,7 +82,6 @@ npm run build
 - src/finale.js 从姓名字形采样生成星尘，src/music.js 合成序曲、混音并生成离线音轨。
 - src/timing.js 统一网页、自动展映、视频和内置音乐的时间点。
 - src/序曲.js 负责三维光轨、粒子与爆闪，src/movie.js 负责离线逐帧合成和音视频编码。
-- src/手势.js 和手部识别目录封装可选的本地识别功能。
 
 ![桌面预览](docs/desktop.jpg)
 
